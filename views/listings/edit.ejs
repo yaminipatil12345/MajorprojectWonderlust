@@ -1,0 +1,93 @@
+<% layout("/layouts/boilerplate") %>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8 col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">Edit your Listing</h3>
+                    
+                    <!-- IMPORTANT: enctype="multipart/form-data" for file upload -->
+                    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" 
+                          enctype="multipart/form-data" 
+                          novalidate class="needs-validation">
+
+                        <!-- Title -->
+                        <div class="mb-3">
+                            <label for="title" class="form-label">Title</label>
+                            <input name="listing[title]" value="<%= listing.title %>" 
+                                   type="text" class="form-control" id="title" required>
+                            <div class="invalid-feedback">Please provide a title</div>
+                        </div>
+                        
+                        <!-- Description -->
+                        <div class="mb-3">
+                            <label for="description" class="form-label">Description</label>
+                            <textarea name="listing[description]" 
+                                      class="form-control" id="description" rows="3" required><%= listing.description %></textarea>
+                            <div class="invalid-feedback">Please enter a description</div>
+                        </div>
+                        
+                        <!-- Current Image Preview -->
+                        <div class="mb-3 text-center">
+                            <p class="fw-bold">Current Image:</p>
+                            <img src="<%= listing.image.url %>" 
+                                 alt="Current Image" class="img-fluid rounded shadow-sm" style="max-height:200px;">
+                        </div>
+
+                        <!-- Upload New Image -->
+                        <div class="mb-3">
+                            <label for="image" class="form-label">Upload New Image (optional)</label>
+                            <input name="listing[image]" id="image" 
+                                   type="file" class="form-control" accept="image/*">
+                            <small class="text-muted">Leave blank to keep existing image</small>
+                        </div>
+                        
+                        <div class="row">
+                            <!-- Price -->
+                            <div class="col-md-6 mb-3">
+                                <label for="price" class="form-label">Price (₹)</label>
+                                <input name="listing[price]" value="<%= listing.price %>" 
+                                       type="number" class="form-control" id="price" min="0" required>
+                                <div class="invalid-feedback">Please provide a valid price</div>
+                            </div>
+                            
+                            <!-- Country -->
+                            <div class="col-md-6 mb-3">
+                                <label for="country" class="form-label">Country</label>
+                                <input name="listing[country]" value="<%= listing.country %>" 
+                                       type="text" class="form-control" id="country" required>
+                                <div class="invalid-feedback">Please provide a country</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Location -->
+                        <div class="mb-4">
+                            <label for="location" class="form-label">Location</label>
+                            <input name="listing[location]" value="<%= listing.location %>" 
+                                   type="text" class="form-control" id="location" required>
+                            <div class="invalid-feedback">Please provide a location</div>
+                        </div>
+                        
+                        <!-- Form Buttons -->
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-primary px-4">Update Listing</button>
+                            <a href="/listings/<%= listing._id %>" class="btn btn-outline-secondary">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    textarea.form-control {
+        min-height: 120px;
+    }
+    .card {
+        border-radius: 10px;
+    }
+    .edit-btn {
+        min-width: 120px;
+    }
+</style>

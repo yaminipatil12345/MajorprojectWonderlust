@@ -1,0 +1,136 @@
+body{
+    font-family: "Plus Jakarta Sans",sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+.container{
+    flex: 1;
+}
+/* Navbar Styling */
+.navbar {
+    height: 5rem;
+    background-color: white;
+}
+
+/* Font Awesome Compass Icon */
+.fa-compass {
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+/* Navigation Links */
+.nav-link {
+    color: #222222 !important;
+}
+
+/* Footer Link Styling */
+.f-info-links a {
+    text-decoration: none;
+    color: #222222;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+/* Footer Flexbox Layout */
+.f-info-links, .f-info-socials, .f-info-brand {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Social Media Icons Styling */
+.f-info-socials i {
+    /* Space on both sides of each icon */
+    font-size: 1.5rem; /* Slightly larger icons for better visibility */
+    margin-right: 1rem;
+}
+
+/* Footer Container */
+.f-info {
+    text-align: center;
+    height: 8rem;
+    background-color: #ebebeb;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center; /* Fixed alignment issue */
+    gap: 1rem; /* Consistent spacing between footer sections */
+}
+.card{
+    border: none !important;
+    margin-bottom: 2rem;
+}
+.card-img-top{
+    border-radius: 1rem !important;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+.card-body{
+padding: 0 !important;
+}
+.card-text p{
+    font-weight: 400 !important;
+}
+.listing-link{
+    text-decoration: none;
+}
+/* .card:hover .card-img-overlay {
+    opacity: 0.2;
+    background-color: white;
+} */
+
+.card {
+    position: relative; /* Ensure the overlay is positioned properly */
+}
+
+.card-img-overlay {
+    opacity: 0;
+    position: absolute; /* Ensure overlay is on top of the image */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity 0.3s ease; /* Smooth transition effect */
+}
+
+.card:hover .card-img-overlay {
+    opacity: 0.2; /* Show overlay on hover */
+    background-color: white; /* Overlay background */
+}
+/* Ensure the card text inside the listing link is black */
+.listing-link .card-text {
+    color: black !important;
+}
+.add-btn{
+    background-color: #fe424d !important;
+    border: none !important;
+}
+.edit-btn{
+    background-color: #fe424d !important;
+
+}
+.show-image{
+    height:30vh;
+}
+/* Buttons Container */
+.btns {
+    display: flex;
+    gap: 1rem; /* Space between buttons */
+    margin-top: 1rem; /* Add some space above the buttons */
+}
+
+/* Delete Button Styling */
+.btn-danger {
+    background-color: #dc3545 !important; /* Red color for delete button */
+    border: none !important;
+}
+
+/* Edit Button Styling */
+.btn-dark {
+    background-color: #343a40 !important; /* Dark color for edit button */
+    border: none !important;
+}

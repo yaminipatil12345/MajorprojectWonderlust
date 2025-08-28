@@ -1,0 +1,140 @@
+<% layout("/layouts/boilerplate") %>
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h2 class="mb-4 text-center">Create New Listing</h2>
+            
+            <!-- IMPORTANT: add enctype for file uploads -->
+            <form method="POST" action="/listings" enctype="multipart/form-data" class="needs-validation" novalidate>
+                
+                <!-- Title Field -->
+                <div class="mb-3">
+                    <label for="title" class="form-label">Title*</label>
+                    <input 
+                        name="listing[title]" 
+                        id="title"
+                        type="text" 
+                        class="form-control" 
+                        placeholder="Beautiful Beach House" 
+                        required
+                        minlength="5"
+                        maxlength="100"
+                    >
+                    <div class="invalid-feedback">
+                        Please provide a title (5-100 characters)
+                    </div>
+                </div>
+
+                <!-- Description Field -->
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description*</label>
+                    <textarea 
+                        name="listing[description]" 
+                        id="description"
+                        class="form-control" 
+                        rows="4"
+                        required
+                        minlength="20"
+                    ></textarea>
+                    <div class="invalid-feedback">
+                        Please provide a description (at least 20 characters)
+                    </div>
+                </div>
+
+                <!-- Image Upload Field (replaced URL input) -->
+                <div class="mb-3">
+                    <label for="image" class="form-label">Upload Image</label>
+                    <input 
+                        name="listing[image]" 
+                        id="image"
+                        type="file" 
+                        class="form-control"
+                        accept="image/*"
+                    >
+                    <small class="text-muted">Upload JPG, PNG, JPEG only</small>
+                </div>
+
+                <!-- Price and Country Fields -->
+                <div class="row g-3">
+                    <div class="col-md-6 mb-3">
+                        <label for="price" class="form-label">Price (₹)*</label>
+                        <input 
+                            name="listing[price]" 
+                            id="price"
+                            type="number" 
+                            class="form-control" 
+                            placeholder="1500" 
+                            required
+                            min="0"
+                            max="1000000"
+                            step="100"
+                        >
+                        <div class="invalid-feedback">
+                            Please provide a valid price (₹0 - ₹10,00,000)
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6 mb-3">
+                        <label for="country" class="form-label">Country*</label>
+                        <input 
+                            name="listing[country]" 
+                            id="country"
+                            type="text" 
+                            class="form-control" 
+                            placeholder="India" 
+                            required
+                        >
+                        <div class="invalid-feedback">
+                            Please provide a country
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Location Field -->
+                <div class="mb-4">
+                    <label for="location" class="form-label">Location*</label>
+                    <input 
+                        name="listing[location]" 
+                        id="location"
+                        type="text" 
+                        class="form-control" 
+                        placeholder="Goa Beach, South Goa" 
+                        required
+                    >
+                    <div class="invalid-feedback">
+                        Please provide a location
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="d-grid gap-2">
+                    <button class="btn btn-primary btn-lg" type="submit">
+                        <i class="bi bi-plus-circle"></i> Create Listing
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Icons -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.8.1/font/bootstrap-icons.css">
+
+<!-- Client-side Validation -->
+<script>
+(function() {
+    'use strict';
+    const forms = document.querySelectorAll('.needs-validation');
+    
+    Array.from(forms).forEach(form => {
+        form.addEventListener('submit', function(event) {
+            if (!form.checkValidity()) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+            
+            form.classList.add('was-validated');
+        }, false);
+    });
+})();
+</script>
