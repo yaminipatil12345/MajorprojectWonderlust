@@ -220,10 +220,6 @@
 if (process.env.NODE_ENV !== "production") {
   require("dotenv").config();
 }
-
-
-
-
 require('events').EventEmitter.defaultMaxListeners = 15;
 const express = require("express");
 const mongoose = require("mongoose");
@@ -270,9 +266,10 @@ const store = MongoStore.create({
     crypto: { secret: "mysupersecretcode" }
 });
 
-store.on("error",() => {
-    console.log("ERROR in MONGO SESSION STORE",err);
+store.on("error", (err) => {
+    console.log("ERROR in MONGO SESSION STORE", err);
 });
+
 
 const sessionConfig = {
     store,
@@ -332,7 +329,8 @@ app.use((err, req, res, next) => {
 });
 
 // Start server
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
+
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
